@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Netflix-Home</title>
+    <link href="index.html">
+
+    <style> 
+        
+    .home-main {
+    background-color: black;
+    padding-top: 80px; 
+  }
+
+.body-1{
+    background-color: black;
+}
+
+.netflix-nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    color: white;
+    display: flex;
+    align-items: center;
+    padding: 15px 5vw;
+    background-color: rgba(23, 17, 17, 0.9); 
+    z-index: 1000;
+}
+
+.nav-logo {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: var(--primary-red);
+    margin-right: 25px;
+}
+
+.nav-links {
+    display: flex;
+    gap: 20px;
+    flex-grow: 1;
+}
+
+.nav-links a {
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    color: var(--text-gray);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: color 0.2s;
+}
+
+.nav-links a:hover,
+.nav-links .active {
+    color: var(--text-light);
+}
+
+.nav-icons {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    font-size: 1.1rem;
+}
+
+.search-container {
+  display: flex;
+  margin-left: 100px;
+  gap: 10px;
+}
+
+.search-input {
+  padding: 10px 15px;
+  border: 2px solid #121415;
+  border-radius: 8px;
+  outline: none;
+  width: 200px;
+  transition: all 0.3s ease;
+}
+
+.search-input:focus {
+  border-color: #141a20;
+  width: 250px;
+}
+
+.search-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.search-input {
+  padding: 7px 8px;
+  border: 2px solid #101112;
+  border-radius: 8px;
+  outline: none;
+  width: 200px;
+  transition: all 0.3s ease;
+}
+
+.search-input:focus {
+  border-color: #b71212;
+  width: 250px;
+}
+
+.search-btn {
+  background-color: #e01414;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.search-btn:hover {
+  background-color: #de1529;
+}
+
+.search-btn:hover {
+  background-color: #c22121;
+}
+
+.profile-icon {
+    width: 30px;
+    height: 30px;
+    background-color: orange;
+    border-radius: 4px;
+    cursor: pointer;
+    border: 2px solid var(--text-light);
+}
+
+
+.billboard {
+    position: relative;
+    height: 120vh; 
+    max-height: 800px;
+    
+    background-image: url('https://www.whats-on-netflix.com/wp-content/uploads/2025/09/the-witcher-season-4-release-date-and-first-looks-released.jpg');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-start;
+    padding: 5vh 5vw;
+    margin-bottom: 20px;
+    color: white;
+    z-index: 1; 
+}
+
+.billboard::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 60%;
+    
+    background: linear-gradient(to top, rgba(20, 20, 20, 1) 0%, rgba(20, 20, 20, 0) 100%);
+    z-index: 2;
+}
+
+.billboard-content {
+    z-index: 3;
+
+    max-width: 500px;
+}
+
+.billboard-title {
+    font-size: 3.5rem;
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 15px;
+}
+
+.billboard-description {
+    font-size: 1.2rem;
+    margin-bottom: 25px;
+    text-shadow: 1px 1px 4px rgba(0,0,0,0.8);
+}
+
+.billboard-actions button {
+    padding: 12px 25px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-right: 15px;
+    transition: opacity 0.3s;
+}
+
+.play-btn {
+    background-color: white;
+    color: black;
+}
+
+.more-info-btn {
+    background-color: rgba(109, 109, 110, 0.7);
+    color: white;
+}
+
+.billboard-actions button:hover {
+    opacity: 0.8;
+}
+
+.content-row-section {
+    padding: 0 5vw;
+    margin-bottom: 50px;
+}
+
+.row-title {
+    color: white;
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: 15px;
+    margin-top: 30px;
+}
+
+.movie-row {
+    display: flex;
+    overflow-x: scroll; 
+    gap: 10px;
+    padding-bottom: 20px; 
+    cursor: grab;
+}
+
+.movie-row::-webkit-scrollbar {
+    height: 6px;
+}
+
+.movie-row::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 10px;
+}
+
+.movie-card {
+    flex-shrink: 0; 
+    width: 250px;
+    height: 140px;
+    border-radius: 6px;
+    overflow: hidden;
+    position: relative;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.movie-card:hover {
+    transform: scale(1.05);
+    z-index: 10;
+}
+
+.movie-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+
+
+.fotter{
+    padding: 30px;
+    display: flex;
+    width: 100vh;
+    justify-content: center;
+    align-items: center;
+    margin-left: 50vh;
+    gap: 60px;
+    position: relative;
+    background-color: black;
+
+    
+
+}
+
+.slider-container {
+  position: relative;
+}
+
+.scroll-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background-color: rgba(0, 0, 0, 0.5);
+  border: none;
+  color: white;
+  font-size: 2rem;
+  cursor: pointer;
+  padding: 8px 12px;
+  border-radius: 50%;
+  z-index: 5;
+  transition: background 0.3s ease;
+}
+
+.scroll-btn:hover {
+  background-color: rgba(255, 255, 255, 0.3);
+}
+
+.left-btn {
+  left: -30px; 
+}
+
+.right-btn {
+  right: -30px; 
+}
+
+.search-results {
+  position: absolute;
+  top: 60px;
+  right: 150px;
+  background-color: rgba(0, 0, 0, 0.9);
+  color: white;
+  width: 250px;
+  border-radius: 8px;
+  max-height: 250px;
+  overflow-y: auto;
+  display: none;
+  padding: 10px;
+  z-index: 1000;
+}
+
+.search-results div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.search-results div:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.search-results img {
+  width: 40px;
+  height: 40px;
+  border-radius: 5px;
+  object-fit: cover;
+ }
+
+ 
+
+
+    </style>
+
+</head>
+<body class="body-1">
+     
+    <div id="main-app-screen">
+       
+        <nav class="netflix-nav">
+            <span style="color: red;" class="nav-logo">NETFLIX</span>
+            <div class="nav-links">
+                <a href="#" class="active">Home</a>
+                <a href="#">Shows</a>
+                <a href="#">Movies</a>
+                <a href="#">Games</a>
+                <a href="#">New & Popular</a>
+                <a href="#">My List</a>
+                <a href="#">Browse by Languages</a>
+                <div class="search-container">
+                 
+                    <div class="search-results"></div>
+                <input type="text" placeholder="Search..." class="search-input" >
+                <button class="search-btn">Search</button>
+                </div>
+            </div>
+            <div class="nav-icons">
+                <i class="fas fa-search"></i>
+                <i class="fas fa-bell"></i>
+                
+                <div class="profile-icon" onclick="goToLandingPage()"></div> 
+            </div>
+        </nav>
+        
+        <main class="home-main">
+            
+            
+            <section class="billboard">
+                <div class="billboard-content">
+                    <h1 class="billboard-title">The Witcher</h1>
+                    <p class="billboard-description">A veteran assassin on the run must protect a young woman who holds a secret that could dismantle the entire criminal underworld.</p>
+                    <div class="billboard-actions">
+                        <button class="play-btn"><i class="fas fa-play"></i> Play</button>
+                        <button class="more-info-btn"><i class="fas fa-info-circle"></i> More Info</button>
+                    </div>
+                </div>
+            </section>
+            
+           <section class="content-row-section">
+                <h3 class="row-title">Top Trending Shows</h3>
+
+                 <div class="slider-container">
+                     <button class="scroll-btn left-btn">&#10094;</button>
+                 
+                <div class="movie-row">
+                  
+                    <div class="movie-card">
+                        <img src="https://www.hindustantimes.com/ht-img/img/2025/09/25/original/OG_review_1758783011584.jpg" alt="They Call Him OG">
+                        
+                        
+                    </div>
+                    
+                    <div class="movie-card">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRKZ7e6s96ldVRBI8ELS2qhnuLsxvO9tb6fGg&s" alt="Leo">
+                        
+                        
+                    </div>
+                   
+                    <div class="movie-card">
+                        <img src="https://www.denofgeek.com/wp-content/uploads/2021/09/money-heist-ending.jpeg?fit=1200%2C675" alt="Money Heist">
+                    </div>
+                    
+                    <div class="movie-card">
+                        <img src="https://www.hindustantimes.com/ht-img/img/2024/03/01/550x309/dune_2_1709285270884_1709285278663.jpg" alt="Dune">
+                    </div>
+                    
+                    <div class="movie-card">
+                        <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/2a/ff/90/6f/caption.jpg?w=1200&h=-1&s=1" alt="Squid Game">
+                    </div>
+                    
+                    <div class="movie-card">
+                        <img src="https://cdn.123telugu.com/content/wp-content/uploads/2025/04/HIT3-feat.jpg" alt="Hit">
+                        
+                    </div>
+                   
+                    <div class="movie-card">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQvA25NLxvhx9eVgpCNbeV5F8FiBYDVJkRnkA&s" alt="Dark">
+                        
+                    </div>                    
+                    </div>
+                    <button class="scroll-btn right-btn">&#10095;</button>
+                </div>
+            </section>
+
+           <section class="content-row-section">
+            
+                <h3 class="row-title">Your favourites</h3>
+
+                 <div class="slider-container">
+                     <button class="scroll-btn left-btn">&#10094;</button>
+                 
+                <div class="movie-row">
+                  
+                    <div class="movie-card">
+                        <img src="https://dnm.nflximg.net/api/v6/Qs00mKCpRvrkl3HZAN5KwEL1kpE/AAAABdhtBgfMXGIQOKnO5lLMcWLtw17NymWXlMI0SjJL7AL2mJ5vJH3ygF54cpbTXpmC99qjU7aKAIb2b6XqTTKwFE3gmCeh3FZxqrtjr-momEwjlHumxM7SKCJLVZvrLk4uzgD4.jpg?r=fb8" alt="Gray Man">
+                        
+                        
+                    </div>
+                    
+                    <div class="movie-card">
+                        <img src="https://images.bauerhosting.com/legacy/empire-images/reviews_tv/5c2cfa84fd0c0bc844495db6/you-poster-netflix.jpg?ar=16%3A9&fit=crop&crop=top&auto=format&w=1440&q=80" alt="You">
+                        
+                        
+                    </div>
+                   
+                    <div class="movie-card">
+                        <img src="https://image.tmdb.org/t/p/original/10H2WvTRlCP8Yr28geYOhjGTZFS.jpg" alt="Wednesday">
+                    </div>
+                    
+                    <div class="movie-card">
+                        <img src="https://www.hollywoodreporter.com/wp-content/uploads/2023/08/230822_GOTRPG_GTM_WebsiteKeyArt_NoLogo_1080x1080-copy.jpg" alt="GOT">
+                    </div>
+
+                    <div class="movie-card">
+                        <img src="https://img.goodfon.com/wallpaper/big/b/a5/vo-vse-tyazhkie-breaking-bad-3918.webp" alt="Breaking Bad">
+                        
+                    </div>
+
+                    </div>
+                    <button class="scroll-btn right-btn">&#10095;</button>
+                </div>
+                
+            </section>
+            
+
+            <section class="content-row-section">
+                <h3 class="row-title">Continue Watching</h3>
+                 <div class="slider-container">
+                     <button class="scroll-btn left-btn">&#10094;</button> 
+                <div class="movie-row">
+                      <div class="movie-card">
+                        <img src="https://www.heavenofhorror.com/wp-content/uploads/2020/03/the-platform-netflix-review.jpg" alt="The Platform">
+                        
+                        
+                    </div>
+                    
+                    <div class="movie-card">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRKZ7e6s96ldVRBI8ELS2qhnuLsxvO9tb6fGg&s" alt="Leo">
+                        
+                        
+                    </div>
+                   
+                    <div class="movie-card">
+                        <img src="https://www.denofgeek.com/wp-content/uploads/2021/09/money-heist-ending.jpeg?fit=1200%2C675" alt="Money Heist">
+                    </div>
+                    
+                    <div class="movie-card">
+                        <img src="https://www.hindustantimes.com/ht-img/img/2024/03/01/550x309/dune_2_1709285270884_1709285278663.jpg" alt="Dune">
+                    </div>
+                    
+                    <div class="movie-card">
+                        <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/2a/ff/90/6f/caption.jpg?w=1200&h=-1&s=1" alt="Squid Game">
+                    </div>
+                    
+                    <div class="movie-card">
+                        <img src="https://cdn.123telugu.com/content/wp-content/uploads/2025/04/HIT3-feat.jpg" alt="Hit">
+                    </div>
+
+                   
+                    <button class="scroll-btn right-btn">&#10095;</button>
+                </div>
+                </div>
+            </section>
+            
+           
+
+        </main>
+       
+
+
+
+        <footer class="fotter" style="color: #666; text-align: center; padding: 40px;">
+           <P>Audio Description</P> 
+           <P>help center </P> 
+           <P>Gift cards</P> 
+           <P>Gift cards</P> 
+           <P>Media center</P> 
+           <P>&copy 1997-20205 Netflix, inc.</P> 
+
+        </footer>
+
+
+    </div>
+
+
+
+   <script>
+
+  function goToHomePage() {
+    const landingPage = document.getElementById('landing-page');
+    const homePage = document.getElementById('main-app-screen');
+    if (landingPage) landingPage.classList.add('page-hidden');
+    document.body.style.background = 'var(--black-bg)';
+    document.body.style.backgroundAttachment = 'scroll';
+    if (homePage) homePage.style.display = 'block';
+  }
+
+  function goToLandingPage() {
+    const landingPage = document.getElementById('landing-page');
+    const homePage = document.getElementById('main-app-screen');
+    if (landingPage) landingPage.classList.remove('page-hidden');
+    document.body.style.backgroundAttachment = 'fixed';
+    if (homePage) homePage.style.display = 'none';
+  }
+
+
+  document.querySelectorAll('.content-row-section').forEach(section => {
+    const row = section.querySelector('.movie-row');
+    const leftBtn = section.querySelector('.left-btn');
+    const rightBtn = section.querySelector('.right-btn');
+
+    if (leftBtn && rightBtn && row) {
+      rightBtn.addEventListener('click', () => {
+        row.scrollBy({ left: 300, behavior: 'smooth' });
+      });
+
+      leftBtn.addEventListener('click', () => {
+        row.scrollBy({ left: -300, behavior: 'smooth' });
+      });
+    }
+  });
+  
+
+
+  const movies = [
+    {
+      title: "The Witcher",
+      image: "https://www.whats-on-netflix.com/wp-content/uploads/2025/09/the-witcher-season-4-release-date-and-first-looks-released.jpg",
+      description: "A monster hunter struggles with destiny and humanity in a dark fantasy world."
+    },
+    {
+      title: "They Call Him OG",
+      image: "https://www.hindustantimes.com/ht-img/img/2025/09/25/original/OG_review_1758783011584.jpg",
+      description: "A mass entertainer where a ruthless gangster faces his past and destiny."
+    },
+    {
+      title: "Leo",
+      image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRKZ7e6s96ldVRBI8ELS2qhnuLsxvO9tb6fGg&s",
+      description: "A man living peacefully is forced to confront his violent past."
+    },
+    {
+      title: "Money Heist",
+      image: "https://www.denofgeek.com/wp-content/uploads/2021/09/money-heist-ending.jpeg?fit=1200%2C675",
+      description: "A criminal mastermind leads a group of robbers in a high-stakes heist on the Royal Mint of Spain."
+    },
+    {
+      title: "Dune",
+      image: "https://www.hindustantimes.com/ht-img/img/2024/03/01/550x309/dune_2_1709285270884_1709285278663.jpg",
+      description: "A young man becomes the key figure in a war for control of a desert planet’s spice supply."
+    },
+    {
+      title: "Squid Game",
+      image: "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/2a/ff/90/6f/caption.jpg?w=1200&h=-1&s=1",
+      description: "Hundreds of cash-strapped players compete in deadly children's games for a life-changing prize."
+    },
+    {
+      title: "Hit",
+      image: "https://cdn.123telugu.com/content/wp-content/uploads/2025/04/HIT3-feat.jpg",
+      description: "A cop battles trauma and crime as he investigates a string of murders."
+    },
+    {
+      title: "Dark",
+      image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQvA25NLxvhx9eVgpCNbeV5F8FiBYDVJkRnkA&s",
+      description: "A German sci-fi thriller exploring time travel, family secrets, and parallel universes."
+    },
+    {
+      title: "Breaking Bad",
+      image: "https://img.goodfon.com/wallpaper/big/b/a5/vo-vse-tyazhkie-breaking-bad-3918.webp",
+      description: "A chemistry teacher turns to making meth to secure his family’s future."
+    },
+    {
+      title: "Gray Man",
+      image: "https://dnm.nflximg.net/api/v6/Qs00mKCpRvrkl3HZAN5KwEL1kpE/AAAABdhtBgfMXGIQOKnO5lLMcWLtw17NymWXlMI0SjJL7AL2mJ5vJH3ygF54cpbTXpmC99qjU7aKAIb2b6XqTTKwFE3gmCeh3FZxqrtjr-momEwjlHumxM7SKCJLVZvrLk4uzgD4.jpg?r=fb8",
+      description: "Epic tale of legendary Norse hero Ragnar Lothbrok and his adventures across seas."
+    },
+    {
+      title: "You",
+      image: "https://images.bauerhosting.com/legacy/empire-images/reviews_tv/5c2cfa84fd0c0bc844495db6/you-poster-netflix.jpg?ar=16%3A9&fit=crop&crop=top&auto=format&w=1440&q=80",
+      description: "Epic tale of legendary Norse hero Ragnar Lothbrok and his adventures across seas."
+    },
+
+    {
+      title: "Wednesday",
+      image: "https://image.tmdb.org/t/p/original/10H2WvTRlCP8Yr28geYOhjGTZFS.jpg",
+      description: "Epic tale of legendary Norse hero Ragnar Lothbrok and his adventures across seas."
+    },    
+
+    {
+      title: "The Platform",
+      image: "https://www.heavenofhorror.com/wp-content/uploads/2020/03/the-platform-netflix-review.jpg",
+      description: "Epic tale of legendary Norse hero Ragnar Lothbrok and his adventures across seas."
+    },    
+    
+    {
+      title: "GOT",
+      image: "https://www.hollywoodreporter.com/wp-content/uploads/2023/08/230822_GOTRPG_GTM_WebsiteKeyArt_NoLogo_1080x1080-copy.jpg",
+      description: "Epic tale of legendary Norse hero Ragnar Lothbrok and his adventures across seas."
+    },      
+
+  ];
+
+
+  const searchInput = document.querySelector('.search-input');
+  const searchResults = document.querySelector('.search-results');
+
+  searchInput.addEventListener('input', () => {
+    const query = searchInput.value.toLowerCase().trim();
+    searchResults.innerHTML = '';
+
+    if (query === '') {
+      searchResults.style.display = 'none';
+      return;
+    }
+
+    const filteredMovies = movies.filter(movie =>
+      movie.title.toLowerCase().includes(query)
+    );
+
+    if (filteredMovies.length === 0) {
+      searchResults.innerHTML = '<p style="text-align:center;">No results found</p>';
+    } else {
+      filteredMovies.forEach(movie => {
+        const div = document.createElement('div');
+        div.innerHTML = `
+          <img src="${movie.image}" alt="${movie.title}">
+          <span>${movie.title}</span>
+        `;
+        div.addEventListener('click', () => {
+          openMovieDetails(movie);
+        });
+        searchResults.appendChild(div);
+      });
+    }
+
+    searchResults.style.display = 'block';
+  });
+
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('.search-container')) {
+      searchResults.style.display = 'none';
+    }
+  });
+
+
+  document.querySelectorAll(".movie-card img").forEach(img => {
+    img.addEventListener("click", () => {
+      const title = img.alt;
+      const movie = movies.find(m => m.title === title);
+      if (movie) {
+        openMovieDetails(movie);
+      } else {
+        alert(`"${title}" is not found in your movie list! Add it to the array.`);
+      }
+    });
+  });
+
+
+  function openMovieDetails(movie) {
+    const url = `movie.html?title=${encodeURIComponent(movie.title)}&image=${encodeURIComponent(movie.image)}&description=${encodeURIComponent(movie.description || 'No description available')}`;
+    window.location.href = url;
+  }
+</script>
+
+</body>
+</html>

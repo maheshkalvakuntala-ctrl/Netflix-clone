@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Movie Details</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #000;
+      color: white;
+      overflow-x: hidden;
+    }
+
+    .movie-banner {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 5vw;
+    }
+
+    .movie-banner::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(to right, rgba(0, 0, 0, 0.9) 30%, rgba(0, 0, 0, 0.3) 70%);
+      z-index: 1;
+    }
+
+    .movie-info {
+      position: relative;
+      z-index: 2;
+      max-width: 600px;
+    }
+
+    .movie-info img {
+      width: 200px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      box-shadow: 0 0 15px rgba(255,255,255,0.3);
+    }
+
+    .movie-info h1 {
+      font-size: 3rem;
+      margin-bottom: 20px;
+      font-weight: 800;
+    }
+
+    .movie-info p {
+      font-size: 1.1rem;
+      color: #ddd;
+      margin-bottom: 25px;
+      line-height: 1.6;
+    }
+
+    .extra-description {
+      font-size: 0.95rem;
+      color: #aaa;
+      line-height: 1.5;
+      margin-bottom: 25px;
+    }
+
+    .play-btn {
+      background-color: #e50914;
+      color: white;
+      border: none;
+      padding: 12px 30px;
+      font-size: 1.1rem;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .play-btn:hover {
+      background-color: #b00610;
+    }
+
+    .back-link {
+      position: absolute;
+      top: 30px;
+      left: 40px;
+      color: white;
+      text-decoration: none;
+      background-color: rgba(0, 0, 0, 0.5);
+      padding: 8px 15px;
+      border-radius: 5px;
+      transition: background 0.3s;
+      z-index: 3;
+    }
+
+    .back-link:hover {
+      background-color: rgba(255, 255, 255, 0.1);
+    }
+
+    @media (max-width: 768px) {
+      .movie-banner {
+        flex-direction: column;
+        justify-content: center;
+        text-align: center;
+      }
+
+      .movie-info img {
+        width: 150px;
+      }
+
+      .movie-info h1 {
+        font-size: 2.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a href="homepage.html" class="back-link"> Back</a>
+
+  <div class="movie-banner" id="movie-banner">
+
+      <div class="movie-info">
+
+        <img id="movie-image" src="" alt="">
+      <h1 id="movie-title">
+
+      </h1>
+      <p id="movie-description">
+
+      </p>
+      <p class="extra-description" 
+      id="extra-description"></p>
+
+
+      <button 
+      class="play-btn"> <a href="https://goku.sx/watch-movie/watch-dune-6752/1197595">Play</a> 
+      </button>
+    </div>
+  </div>
+
+  <script>
+    
+    const params = new URLSearchParams(window.location.search);
+
+    const title = params.get('title');
+    const image = params.get('image');
+    const description = params.get('description');
+
+    document.getElementById('movie-title').textContent = title;
+    document.getElementById('movie-image').src = image;
+    document.getElementById('movie-description').textContent = description;
+
+    
+    const banner = document.getElementById('movie-banner');
+    banner.style.backgroundImage = `url('${image}')`;
+
+
+    const extraDesc = document.getElementById('extra-description');
+    extraDesc.textContent = 
+      `${title} is one of the most popular titles on Netflix, featuring outstanding performances and stunning cinematography. 
+      Dive deep into its thrilling storyline and unforgettable characters as you experience cinematic brilliance right from your screen.`;
+  </script>
+</body>
+</html>
